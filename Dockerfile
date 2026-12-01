@@ -7,4 +7,5 @@ COPY --from=certs /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certifica
 ARG TARGETPLATFORM
 COPY $TARGETPLATFORM/go-template /app/go-template
 WORKDIR /app
+USER 65532:65532
 ENTRYPOINT ["/app/go-template"]
