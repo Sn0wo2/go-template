@@ -29,7 +29,11 @@ jobs:
         with:
           go-version-file: go.mod
 
-      - uses: golangci/golangci-lint-action@v9
+      - name: Apply Go fixes
+        continue-on-error: true
+        run: go mod tidy
+
+      - uses: golangci/golangci-lint-action@v10.0.0
         id: lint
         continue-on-error: true
         with:
@@ -40,7 +44,7 @@ jobs:
         id: patch
         if: ${{ !cancelled() }}
         with:
-          paths: "*.go"
+          paths: "*.go go.mod go.sum"
           outcome: ${{ steps.lint.outcome }}
 
       - run: make test
@@ -54,7 +58,7 @@ jobs:
   autofix:
     needs: check
     if: >-
-      !cancelled() && needs.check.outputs.autofix == 'true' &&
+      !cancelled() && needs.check.outputs.autofix != '' &&
       (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     permissions:
@@ -65,3 +69,5 @@ jobs:
         with:
           name: go
           body: Automated golangci-lint fixes from CI
+          changed: ${{ needs.check.outputs.autofix }}
+          token: ${{ secrets.AUTOFIX_TOKEN || github.token }}
