@@ -1,0 +1,5 @@
+name: go-template
+
+services:
+  app:
+    image: ghcr.io/sn0wo2/go-template:${TAG:-latest}
