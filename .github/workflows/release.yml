@@ -55,9 +55,12 @@ jobs:
         with:
           version: latest
 
+      - uses: extractions/setup-just@v4
+        if: *check
+
       - name: Check the release candidate
         if: *check
-        run: make test security
+        run: just test security
 
       - uses: Sn0wo2/actions/release-tag@v1
         id: tag
