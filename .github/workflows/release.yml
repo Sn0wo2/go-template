@@ -112,7 +112,7 @@ jobs:
             dist/artifacts.json
             dist/metadata.json
           compression-level: 0
-          retention-days: 7
+          retention-days: 3
           if-no-files-found: error
 
   release:

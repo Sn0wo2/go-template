@@ -50,14 +50,11 @@ jobs:
 
       - uses: extractions/setup-just@v4
 
-      - name: Run tests
-        run: just test
+      - run: just test security build
 
-      - uses: golang/govulncheck-action@v1
+      - uses: Sn0wo2/actions/build-artifact@v1
         with:
-          go-version-file: go.mod
-          cache: false
-          repo-checkout: false
+          files: go-template
 
   autofix:
     name: Autofix
