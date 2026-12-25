@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM alpine AS certs
+FROM --platform=$BUILDPLATFORM docker.io/library/alpine AS certs
 RUN apk add --no-cache ca-certificates
 
 FROM scratch

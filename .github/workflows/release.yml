@@ -96,6 +96,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GORELEASER_CURRENT_TAG: v${{ needs.prepare.outputs.version }}
 
+      - uses: Sn0wo2/actions/podman@v1
+
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
@@ -138,6 +140,10 @@ jobs:
           SCOOP_TOKEN: ${{ secrets.SCOOP_TOKEN }}
           WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
           CHOCOLATEY_API_KEY: ${{ secrets.CHOCOLATEY_API_KEY }}
+
+      - uses: Sn0wo2/actions/podman@v1
+        with:
+          push: true
 
   chocolatey:
     if: ${{ inputs.chocolatey_only && !inputs.snapshot }}
