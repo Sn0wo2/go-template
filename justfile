@@ -1,10 +1,11 @@
 binary_name := env("BINARY_NAME", "go-template")
+golangci_lint := "go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest run"
 
 lint:
-	go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest run
+	{{golangci_lint}}
 
 lint-fix:
-	go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest run --fix
+	{{golangci_lint}} --fix
 
 test:
 	if [ "$(go env CGO_ENABLED)" = 1 ]; then go test -race ./...; else go test ./...; fi

@@ -42,11 +42,7 @@ jobs:
         with:
           go-version-file: go.mod
 
-      - uses: github/codeql-action/init@v4
+      - uses: Sn0wo2/actions/codeql@v1
         with:
-          languages: ${{ matrix.language }}
+          language: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
-
-      - uses: github/codeql-action/analyze@v4
-        with:
-          category: /language:${{ matrix.language }}
