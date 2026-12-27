@@ -15,7 +15,7 @@ concurrency:
 jobs:
   check:
     name: Checks
-    runs-on: ubuntu-latest
+    runs-on: &linux ${{ vars.LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: read
     outputs:
@@ -31,7 +31,8 @@ jobs:
 
       - run: go mod tidy
 
-      - uses: golangci/golangci-lint-action@v10.0.0
+      - name: Apply lint fixes
+        uses: golangci/golangci-lint-action@v10.0.0
         id: lint
         continue-on-error: true
         with:
@@ -61,7 +62,7 @@ jobs:
     if: >-
       !cancelled() && needs.check.outputs.autofix != '' &&
       (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: ubuntu-latest
+    runs-on: *linux
     permissions:
       contents: write
       pull-requests: write
