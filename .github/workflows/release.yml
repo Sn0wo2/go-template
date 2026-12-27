@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      checks: read
+      actions: read
     outputs:
       skip: ${{ steps.release.outputs.skip }}
       version: ${{ steps.release.outputs.version }}
@@ -42,8 +42,9 @@ jobs:
 
       - uses: Sn0wo2/actions/reuse-ci@v1
         id: ci
-        if: github.event_name == 'push' && steps.release.outputs.skip != 'true'
-        timeout-minutes: 15
+        if: steps.release.outputs.skip != 'true'
+        with:
+          workflow: ci.yml
 
       - uses: actions/setup-go@v7
         if: &check steps.release.outputs.skip != 'true' && steps.ci.outputs.reused != 'true'
@@ -87,35 +88,9 @@ jobs:
         with:
           go-version-file: go.mod
 
-      - uses: Sn0wo2/actions/goreleaser-setup@v1
-
-      - uses: goreleaser/goreleaser-action@v7
+      - uses: Sn0wo2/actions/release@v1
         with:
-          args: release --clean --snapshot
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GORELEASER_CURRENT_TAG: v${{ needs.prepare.outputs.version }}
-
-      - uses: Sn0wo2/actions/zstd-zip@v1
-
-      - uses: Sn0wo2/actions/podman@v1
-
-      - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() }}
-        with:
-          name: release-snapshot
-          path: |
-            dist/*.tar.zst
-            dist/*.zip
-            dist/*.nupkg
-            dist/winget/manifests/**/*.yaml
-            dist/scoop/bucket/*.json
-            dist/*checksums.txt
-            dist/artifacts.json
-            dist/metadata.json
-          compression-level: 0
-          retention-days: 3
-          if-no-files-found: error
+          version: ${{ needs.prepare.outputs.version }}
 
   release:
     needs: prepare
@@ -129,27 +104,13 @@ jobs:
 
       - *setup_go
 
-      - uses: Sn0wo2/actions/goreleaser-setup@v1
+      - uses: Sn0wo2/actions/release@v1
         with:
-          login: true
-
-      - uses: goreleaser/goreleaser-action@v7
-        with:
-          args: release --clean
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GORELEASER_CURRENT_TAG: v${{ needs.prepare.outputs.version }}
-          SCOOP_TOKEN: ${{ secrets.SCOOP_TOKEN }}
-          WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
-          CHOCOLATEY_API_KEY: ${{ secrets.CHOCOLATEY_API_KEY }}
-
-      - uses: Sn0wo2/actions/zstd-zip@v1
-        with:
-          tag: v${{ needs.prepare.outputs.version }}
-
-      - uses: Sn0wo2/actions/podman@v1
-        with:
-          push: true
+          version: ${{ needs.prepare.outputs.version }}
+          publish: true
+          scoop-token: ${{ secrets.SCOOP_TOKEN }}
+          winget-token: ${{ secrets.WINGET_TOKEN }}
+          chocolatey-api-key: ${{ secrets.CHOCOLATEY_API_KEY }}
 
   chocolatey:
     if: ${{ inputs.chocolatey_only && !inputs.snapshot }}
