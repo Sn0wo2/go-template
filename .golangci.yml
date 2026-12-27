@@ -10,7 +10,6 @@ linters:
     - contextcheck
     - copyloopvar
     - dogsled
-    - dupl
     - dupword
     - durationcheck
     - errchkjson
@@ -20,7 +19,6 @@ linters:
     - exptostd
     - fatcontext
     - forcetypeassert
-    - funcorder
     - ginkgolinter
     - gocheckcompilerdirectives
     - gochecksumtype
@@ -28,32 +26,32 @@ linters:
     - gosec
     - gosmopolitan
     - goprintffuncname
-    - inamedparam
-    - interfacebloat
     - iface
+    - iotamixing
     - intrange
     - loggercheck
     - makezero
     - mirror
     - misspell
+    - modernize
     - musttag
     - nilerr
     - nilnesserr
     - nilnil
-    - nlreturn
+    - noctx
     - nolintlint
     - nosprintfhostport
-    - paralleltest
     - perfsprint
-    - prealloc
     - predeclared
     - promlinter
     - protogetter
     - recvcheck
     - reassign
+    - revive
     - rowserrcheck
     - sloglint
     - spancheck
+    - sqlclosecheck
     - tagalign
     - testableexamples
     - testifylint
@@ -65,8 +63,65 @@ linters:
     - usetesting
     - wastedassign
     - whitespace
-    - wsl_v5
     - zerologlint
+  settings:
+    govet:
+      enable:
+        - atomicalign
+        - deepequalerrors
+        - nilness
+        - reflectvaluecompare
+        - unusedwrite
+    iface:
+      enable:
+        - identical
+        - opaque
+        - unexported
+    gocritic:
+      enabled-checks:
+        - badLock
+        - badRegexp
+        - badSyncOnceFunc
+        - deferInLoop
+        - deferUnlambda
+        - externalErrorReassign
+        - filepathJoin
+        - httpNoBody
+        - indexAlloc
+        - preferDecodeRune
+        - preferFprint
+        - preferStringWriter
+        - preferWriteByte
+        - rangeAppendAll
+        - rangeExprCopy
+        - rangeValCopy
+        - redundantSprint
+        - returnAfterHttpError
+        - sliceClear
+        - stringXbytes
+        - syncMapLoadAndDelete
+        - truncateCmp
+        - uncheckedInlineErr
+        - unnecessaryDefer
+        - weakCond
+    revive:
+      rules:
+        - name: datarace
+        - name: forbidden-call-in-wg-go
+        - name: identical-ifelseif-conditions
+        - name: identical-switch-conditions
+        - name: inefficient-map-lookup
+        - name: modifies-value-receiver
+        - name: redundant-import-alias
+        - name: time-date
+        - name: unconditional-recursion
+        - name: unnecessary-format
+        - name: unnecessary-if
+        - name: unnecessary-stmt
+        - name: useless-break
+        - name: useless-fallthrough
+        - name: var-declaration
+        - name: waitgroup-by-value
 
 run:
   timeout: 5m
